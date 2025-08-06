@@ -254,4 +254,44 @@ The curl command should return a JSON response similar to:
 }
 ```
 
+## Testing with PowerShell
+
+You can also test the application using PowerShell's `Invoke-RestMethod` command:
+
+```powershell
+Invoke-RestMethod -Uri "https://reqline-parser-w2vc.onrender.com/" -Method POST -ContentType "application/json" -Body '{"reqline": "HTTP GET | URL https://dummyjson.com/quotes/3 | QUERY {\"refid\": 1920933}"}' | ConvertTo-Json -Depth 10
+```
+
+### Expected Response
+
+The PowerShell command should return a JSON response similar to:
+
+```json
+{
+    "request":  {
+                    "query":  {
+                                  "refid":  1920933
+                              },
+                    "body":  {
+
+                             },
+                    "headers":  {
+
+                                },
+                    "full_url":  "https://dummyjson.com/quotes/3?refid=1920933"
+                },
+    "response":  {
+                     "http_status":  200,
+                     "duration":  160,
+                     "request_start_timestamp":  1754497722161,
+                     "request_stop_timestamp":  1754497722321,
+                     "response_data":  {
+                                           "id":  3,
+                                           "quote":  "Thinking is the capital, Enterprise is the way, Hard Work is the solution.",
+                                           "author":  "Abdul Kalam"
+                                       }
+                 }
+}
+```
+
 ---
