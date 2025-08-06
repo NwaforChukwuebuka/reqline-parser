@@ -215,3 +215,43 @@ node app.js
 The server should now be running and ready to handle requests at the port 8811 or any port configured in the `.env` file
 
 ---
+
+# Testing the Application
+
+## Testing with curl
+
+You can test the application using the provided `test-request.json` file with curl:
+
+```bash
+curl.exe -X POST http://localhost:8811/ -H "Content-Type: application/json" -d "@test-request.json"
+```
+
+**Important Note:** Always ensure that `test-request.json` is saved in UTF-8 encoding without BOM to avoid encoding issues. If you encounter any encoding problems, convert the file to UTF-8 without BOM.
+
+### Expected Response
+
+The curl command should return a JSON response similar to:
+
+```json
+{
+  "request": {
+    "query": {"refid": 1920933},
+    "body": {},
+    "headers": {},
+    "full_url": "https://dummyjson.com/quotes/3?refid=1920933"
+  },
+  "response": {
+    "http_status": 200,
+    "duration": 1007,
+    "request_start_timestamp": 1754491850490,
+    "request_stop_timestamp": 1754491851497,
+    "response_data": {
+      "id": 3,
+      "quote": "Thinking is the capital, Enterprise is the way, Hard Work is the solution.",
+      "author": "Abdul Kalam"
+    }
+  }
+}
+```
+
+---

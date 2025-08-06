@@ -4,13 +4,14 @@ require('dotenv').config();
 
 const fs = require('fs');
 const { createServer } = require('@app-core/server');
-const { createConnection } = require('@app-core/mongoose');
+// const { createConnection } = require('@app-core/mongoose');
 
 const canLogEndpointInformation = process.env.CAN_LOG_ENDPOINT_INFORMATION;
 
-createConnection({
-  uri: process.env.MONGO_URI,
-});
+// Skip database connection for this assessment
+// createConnection({
+//   uri: process.env.MONGO_URI,
+// });
 
 const server = createServer({
   port: process.env.PORT,
@@ -18,7 +19,12 @@ const server = createServer({
   enableCors: true,
 });
 
-const ENDPOINT_CONFIGS = [];
+const ENDPOINT_CONFIGS = [
+  {
+    path: './endpoints/',
+    options: {},
+  },
+];
 
 function logEndpointMetaData(endpointConfigs) {
   const endpointData = [];
